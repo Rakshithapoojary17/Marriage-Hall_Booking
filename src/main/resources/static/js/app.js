@@ -3,9 +3,12 @@ const API = '/api/v1/hall-bookings';
 
 let records = [];
 let originalBooking = null;
+let pendingDeleteId = null;
 
 const $ = id => document.getElementById(id);
+
 const modal = new bootstrap.Modal($('bookingModal'));
+const deleteModal = new bootstrap.Modal($('deleteConfirmModal'));
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -25,6 +28,7 @@ $('eventDate').min = dateString(tomorrow);
 // DISPLAY MESSAGE AT THE TOP
 function toast(message, type = 'success') {
     const toastElement = $('appToast');
+
     $('toastText').textContent = message;
 
     toastElement.style.background =
@@ -51,7 +55,9 @@ async function request(url, options = {}) {
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
-        throw new Error(data.message || `Request failed: ${response.status}`);
+        throw new Error(
+            data.message || `Request failed: ${response.status}`
+        );
     }
 
     return data;
@@ -92,7 +98,7 @@ function dateFmt(value) {
     });
 }
 
-// NAME FORMATTING
+// CUSTOMER NAME FORMATTING
 function formatName(input) {
     let value = input.value
         .replace(/[^a-zA-Z ]/g, '')
@@ -111,22 +117,43 @@ $('customerName').addEventListener('input', function () {
     formatName(this);
 });
 
-$('hallName').addEventListener('input', function () {
-    formatName(this);
-});
+// KEEP OLD HALL NAMES AVAILABLE WHEN EDITING
+function setHallValue(hallName) {
+    const hallSelect = $('hallName');
+    const existingOption = Array.from(hallSelect.options).find(
+        option => option.value === hallName
+    );
+
+    if (!existingOption && hallName) {
+        const oldOption = document.createElement('option');
+
+        oldOption.value = hallName;
+        oldOption.textContent = `${hallName} (Existing Booking)`;
+
+        hallSelect.appendChild(oldOption);
+    }
+
+    hallSelect.value = hallName || '';
+}
 
 // UPDATE DASHBOARD CARDS
 function updateStats(rows) {
     $('totalCount').textContent = rows.length;
 
     $('confirmedCount').textContent =
-        rows.filter(b => b.bookingStatus === 'CONFIRMED').length;
+        rows.filter(b =>
+            String(b.bookingStatus).toUpperCase() === 'CONFIRMED'
+        ).length;
 
     $('pendingCount').textContent =
-        rows.filter(b => b.bookingStatus === 'PENDING').length;
+        rows.filter(b =>
+            String(b.bookingStatus).toUpperCase() === 'PENDING'
+        ).length;
 
     const revenue = rows
-        .filter(b => b.bookingStatus !== 'CANCELLED')
+        .filter(b =>
+            String(b.bookingStatus).toUpperCase() !== 'CANCELLED'
+        )
         .reduce((sum, b) => sum + Number(b.rentAmount || 0), 0);
 
     $('revenueCount').textContent = money(revenue);
@@ -138,13 +165,24 @@ function render() {
     const status = $('quickStatus').value;
 
     const filtered = records.filter(booking => {
-        const customer = String(booking.customerName || '').toLowerCase();
-        const hall = String(booking.hallName || '').toLowerCase();
+        const customer = String(
+            booking.customerName || ''
+        ).toLowerCase();
 
-        return (!search ||
-            customer.includes(search) ||
-            hall.includes(search)) &&
-            (!status || booking.bookingStatus === status);
+        const hall = String(
+            booking.hallName || ''
+        ).toLowerCase();
+
+        const bookingStatus = String(
+            booking.bookingStatus || ''
+        ).toUpperCase();
+
+        return (
+            (!search ||
+                customer.includes(search) ||
+                hall.includes(search)) &&
+            (!status || bookingStatus === status)
+        );
     });
 
     $('tableInfo').textContent =
@@ -161,7 +199,9 @@ function render() {
     }
 
     $('bookingRows').innerHTML = filtered.map((booking, index) => {
-        const bookingStatus = String(booking.bookingStatus || '').toUpperCase();
+        const bookingStatus = String(
+            booking.bookingStatus || ''
+        ).toUpperCase();
 
         const statusClass = {
             CONFIRMED: 'status-CONFIRMED',
@@ -172,12 +212,18 @@ function render() {
         return `
             <tr>
                 <td>
-                    <span class="id-pill">${index + 1}</span>
+                    <span class="id-pill">
+                        ${esc(booking.bookingID)}
+                    </span>
                 </td>
 
                 <td>
-                    <div class="customer">${esc(booking.customerName)}</div>
-                    <div class="hall">${esc(booking.hallName)}</div>
+                    <div class="customer">
+                        ${esc(booking.customerName)}
+                    </div>
+                    <div class="hall">
+                        ${esc(booking.hallName)}
+                    </div>
                 </td>
 
                 <td>${dateFmt(booking.eventDate)}</td>
@@ -185,7 +231,9 @@ function render() {
                 <td>${Number(booking.hallCapacity || 0)} Guests</td>
 
                 <td>
-                    <strong class="rent-amount">${money(booking.rentAmount)}</strong>
+                    <strong class="rent-amount">
+                        ${money(booking.rentAmount)}
+                    </strong>
                 </td>
 
                 <td>
@@ -205,7 +253,7 @@ function render() {
                     <button type="button"
                         class="action-btn action-btn-delete"
                         title="Delete"
-                        onclick="deleteBooking(${Number(booking.bookingID)}, ${index + 1})">
+                        onclick="deleteBooking(${Number(booking.bookingID)})">
                         Delete
                     </button>
                 </td>
@@ -243,6 +291,7 @@ function clearForm() {
     $('bookingForm').reset();
 
     $('bookingID').value = '';
+    $('hallName').value = '';
     $('bookingStatus').value = 'PENDING';
 
     $('modalTitle').textContent = 'Create Booking';
@@ -267,7 +316,7 @@ $('bookingForm').addEventListener('submit', async event => {
 
     const payload = {
         customerName: $('customerName').value.trim(),
-        hallName: $('hallName').value.trim(),
+        hallName: $('hallName').value,
         eventDate: $('eventDate').value,
         hallCapacity: Number($('hallCapacity').value),
         rentAmount: Number($('rentAmount').value),
@@ -276,9 +325,13 @@ $('bookingForm').addEventListener('submit', async event => {
 
     const namePattern = /^[A-Z][a-z]*(?: [a-z]+)*$/;
 
-    if (!namePattern.test(payload.customerName) ||
-        !namePattern.test(payload.hallName)) {
-        toast('Please enter valid customer and hall names.', 'error');
+    if (!namePattern.test(payload.customerName)) {
+        toast('Please enter a valid customer name.', 'error');
+        return;
+    }
+
+    if (!payload.hallName) {
+        toast('Please select a marriage hall.', 'error');
         return;
     }
 
@@ -297,7 +350,8 @@ $('bookingForm').addEventListener('submit', async event => {
         return;
     }
 
-    if (payload.rentAmount <= 0) {
+    if (!Number.isFinite(payload.rentAmount) ||
+        payload.rentAmount <= 0) {
         toast('Rent amount must be greater than zero.', 'error');
         return;
     }
@@ -355,9 +409,12 @@ window.editBooking = id => {
 
     $('bookingID').value = booking.bookingID;
     $('customerName').value = booking.customerName;
-    $('hallName').value = booking.hallName;
+
+    setHallValue(booking.hallName);
+
     $('eventDate').value = booking.eventDate;
     $('eventDate').min = '';
+
     $('hallCapacity').value = booking.hallCapacity;
     $('rentAmount').value = booking.rentAmount;
     $('bookingStatus').value = booking.bookingStatus;
@@ -370,25 +427,62 @@ window.editBooking = id => {
     modal.show();
 };
 
-// DELETE BOOKING
-window.deleteBooking = async (bookingID, serialNumber) => {
-    if (!confirm(`Delete booking #${serialNumber}?`)) {
+// OPEN DESIGNED DELETE CONFIRMATION
+window.deleteBooking = bookingID => {
+    const booking = records.find(
+        item => Number(item.bookingID) === Number(bookingID)
+    );
+
+    if (!booking) {
+        toast('Booking not found.', 'error');
         return;
     }
+
+    pendingDeleteId = bookingID;
+
+    $('deleteMessage').textContent =
+        `Are you sure you want to delete the booking for ${booking.customerName}?`;
+
+    deleteModal.show();
+};
+
+// CONFIRM DELETE
+$('confirmDeleteBtn').addEventListener('click', async () => {
+    if (pendingDeleteId === null) {
+        return;
+    }
+
+    const bookingID = pendingDeleteId;
+
+    $('confirmDeleteBtn').disabled = true;
+    $('confirmDeleteBtn').textContent = 'Deleting...';
 
     try {
         await request(`${API}/${bookingID}`, {
             method: 'DELETE'
         });
 
+        deleteModal.hide();
+
         toast('Booking deleted successfully.');
+
+        pendingDeleteId = null;
 
         await load();
 
     } catch (error) {
         toast(error.message, 'error');
+
+    } finally {
+        $('confirmDeleteBtn').disabled = false;
+        $('confirmDeleteBtn').textContent = 'Yes, Delete';
     }
-};
+});
+
+// CLEAR PENDING DELETE WHEN MODAL CLOSES
+$('deleteConfirmModal').addEventListener('hidden.bs.modal', () => {
+    pendingDeleteId = null;
+});
 
 // SEARCH AND FILTER
 $('searchInput').addEventListener('input', render);

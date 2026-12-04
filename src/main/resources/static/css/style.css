@@ -1,11 +1,12 @@
- 
-:root {
-    --ink: #263c4b;
-    --muted: #718391;
+ :root {
+    --ink: #223547;
+    --muted: #657687;
     --purple: #6855b5;
     --purple-dark: #51419b;
-    --background: #e7edf6;
-    --line: #d9e1ed;
+    --plum: #2a1e3d;
+    --gold: #cfa04e;
+    --background: #f7f4ef;
+    --line: #e2e5ef;
 }
 
 * {
@@ -14,21 +15,47 @@
 
 body {
     margin: 0;
+    position: relative;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--ink);
-    background: var(--background);
     font-size: 15px;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #faf7f1 0%, #f4f2fa 50%, #faf6ee 100%);
 }
 
-/* NAVBAR */
+/* SYMMETRIC LUXURY MARRIAGE HALL BACKDROP */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.72;
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(218, 173, 98, 0.22), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(218, 173, 98, 0.22), transparent 32%),
+        radial-gradient(circle at 50% 0%, rgba(130, 102, 194, 0.12), transparent 42%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23b58c52'%3E%3Cpath d='M0 54 Q360 130 720 60 T1440 54' stroke-width='1.8' stroke-opacity='0.34'/%3E%3Cpath d='M0 76 Q360 152 720 82 T1440 76' stroke-width='1.2' stroke-opacity='0.22' stroke-dasharray='5 7'/%3E%3Cpath d='M32 900V250c0-108 82-182 182-182s182 74 182 182v650' stroke-width='1.8' stroke-opacity='0.18'/%3E%3Cpath d='M52 900V262c0-90 68-156 162-156s162 66 162 156v638' stroke-width='1' stroke-opacity='0.12'/%3E%3Cpath d='M1044 900V250c0-108 82-182 182-182s182 74 182 182v650' stroke-width='1.8' stroke-opacity='0.18'/%3E%3Cpath d='M1064 900V262c0-90 68-156 162-156s162 66 162 156v638' stroke-width='1' stroke-opacity='0.12'/%3E%3Cline x1='214' y1='0' x2='214' y2='86' stroke-width='1.5' stroke-opacity='0.30'/%3E%3Cpath d='M174 96 Q214 118 254 96 M186 114 Q214 134 242 114' stroke-width='1.4' stroke-opacity='0.32'/%3E%3Cline x1='1226' y1='0' x2='1226' y2='86' stroke-width='1.5' stroke-opacity='0.30'/%3E%3Cpath d='M1186 96 Q1226 118 1266 96 M1198 114 Q1226 134 1254 114' stroke-width='1.4' stroke-opacity='0.32'/%3E%3C/g%3E%3Cg fill='%23cfa04e' fill-opacity='0.38'%3E%3Ccircle cx='180' cy='90' r='3.5'/%3E%3Ccircle cx='360' cy='102' r='4'/%3E%3Ccircle cx='540' cy='94' r='3.5'/%3E%3Ccircle cx='720' cy='60' r='4.5'/%3E%3Ccircle cx='900' cy='94' r='3.5'/%3E%3Ccircle cx='1080' cy='102' r='4'/%3E%3Ccircle cx='1260' cy='90' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, auto, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* STICKY LUXURY NAVBAR */
 .navbar {
-    background: #35283f;
-    min-height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: linear-gradient(90deg, #211732 0%, #34254c 55%, #211732 100%);
+    border-bottom: 2px solid rgba(207, 160, 78, 0.72);
+    min-height: 62px;
     padding: 10px 0;
+    box-shadow: 0 4px 18px rgba(24, 17, 38, 0.22);
 }
 
 .navbar .container {
-    max-width: 1400px;
+    max-width: 1480px;
+    width: calc(100% - 32px);
 }
 
 .navbar-brand {
@@ -40,86 +67,131 @@ body {
 }
 
 .brand-icon {
-    width: 34px;
-    height: 34px;
+    width: 35px;
+    height: 35px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    border-radius: 9px;
-    background: #a77ac1;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9b72cf, #cfa04e);
     color: white;
-    font-weight: 700;
+    font-weight: 800;
+    box-shadow: 0 3px 10px rgba(207, 160, 78, 0.30);
 }
 
 .navbar-brand small {
     font-size: 9px;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     color: #ded3e8;
     border-left: 1px solid #77677e;
     padding-left: 12px;
 }
 
 .nav-tag {
-    color: #eee6f2;
+    color: #f6e3ba;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(207, 160, 78, 0.45);
+    border-radius: 999px;
+    padding: 6px 13px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
 }
 
-/* MAIN CONTAINER */
+/* FULL-WIDTH DASHBOARD CONTAINER */
 .main-container {
-    max-width: 1400px;
-    width: calc(100% - 48px);
-    padding-top: 28px;
-    padding-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    max-width: 1480px;
+    width: calc(100% - 32px);
+    padding-top: 24px;
+    padding-bottom: 30px;
 }
 
-/* HEADING */
+/* REAL WEDDING STAGE HERO BANNER (EVENLY VISIBLE ACROSS ENTIRE BANNER) */
 .hero {
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+    padding: 36px 38px;
+    min-height: 176px;
+    border-radius: 18px;
+    background-color: #2c1f42;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(30, 20, 48, 0.68) 0%,
+            rgba(40, 27, 62, 0.58) 50%,
+            rgba(30, 20, 48, 0.66) 100%
+        ),
+        url("../images/hall-bg.jpg"),
+        url("https://upload.wikimedia.org/wikipedia/commons/1/1b/Wedding_reception_stage%2C_decorations%2C_Kochi.jpg");
+    background-size: cover;
+    background-position: center 45%;
+    background-repeat: no-repeat;
+    border: 1px solid rgba(207, 160, 78, 0.55);
+    box-shadow: 0 12px 28px rgba(25, 18, 40, 0.16);
 }
 
 .eyebrow {
-    color: #6956b0;
+    color: #f5ce7d;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.7px;
     margin-bottom: 8px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 .hero h1 {
-    color: #243c4c;
+    color: #ffffff;
     font-size: 38px;
     font-weight: 800;
     margin: 0 0 8px;
-    letter-spacing: -0.7px;
+    letter-spacing: -0.6px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .hero h1 span {
-    color: #6855b5;
+    color: #f6d388;
 }
 
 .hero p {
-    color: var(--muted);
+    color: rgba(255, 255, 255, 0.92);
     font-size: 16px;
     margin: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+.hero .btn-primary {
+    background: linear-gradient(135deg, #7d68d8, #5b48ae);
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    padding: 12px 24px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(14, 10, 26, 0.38);
+}
+
+.hero .btn-primary:hover {
+    background: linear-gradient(135deg, #8b76e4, #6855b5);
+    border-color: rgba(255, 255, 255, 0.48);
 }
 
 /* GENERAL BUTTONS */
 .btn-primary {
-    background: var(--purple);
-    border-color: var(--purple);
+    background: linear-gradient(135deg, #7460ca, #5d4ab0);
+    border-color: #5d4ab0;
     color: white;
     font-weight: 700;
-    border-radius: 9px;
-    padding: 10px 18px;
+    border-radius: 10px;
+    padding: 11px 20px;
+    box-shadow: 0 5px 14px rgba(104, 85, 181, 0.24);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-    background: var(--purple-dark);
-    border-color: var(--purple-dark);
+    background: linear-gradient(135deg, #6855b5, #4d3b9b);
+    border-color: #4d3b9b;
     color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(104, 85, 181, 0.30);
 }
 
 .btn-outline-secondary {
@@ -128,6 +200,7 @@ body {
     border-radius: 9px;
     font-weight: 600;
     padding: 9px 15px;
+    background: white;
 }
 
 .btn-outline-secondary:hover {
@@ -137,15 +210,15 @@ body {
 }
 
 .btn-light {
-    background: #788195;
-    border-color: #788195;
+    background: #6c7589;
+    border-color: #6c7589;
     color: white;
     font-weight: 700;
-    border-radius: 8px;
+    border-radius: 9px;
 }
 
 .btn-light:hover {
-    background: #626d83;
+    background: #596275;
     color: white;
 }
 
@@ -156,87 +229,97 @@ body {
 
 .stat-card {
     min-height: 138px;
-    padding: 20px 19px;
-    border-radius: 14px;
-    border: 1px solid rgba(80, 90, 120, 0.10);
-    box-shadow: 0 5px 14px rgba(42, 56, 80, 0.07);
+    padding: 20px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(110, 96, 140, 0.12);
+    box-shadow: 0 6px 18px rgba(32, 44, 68, 0.07);
     display: flex;
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(32, 44, 68, 0.11);
 }
 
 .stat-card span {
-    color: #5d7180;
-    font-size: 15px;
+    color: #566978;
+    font-size: 14px;
     font-weight: 700;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
 }
 
 .stat-card strong {
-    color: #253c4b;
-    font-size: 30px;
+    color: #223547;
+    font-size: 31px;
     font-weight: 800;
     line-height: 1.2;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
 
 .stat-card small {
-    color: #748391;
+    color: #6f7f8e;
     font-size: 13px;
 }
 
 .stat-one {
-    background: #eee9fb;
+    background: linear-gradient(135deg, #f3effd, #eae2fb);
     border-left: 5px solid #6955b5;
 }
 
 .stat-two {
-    background: #e4f3ec;
+    background: linear-gradient(135deg, #eaf8f1, #ddf1e7);
     border-left: 5px solid #269c79;
 }
 
 .stat-three {
-    background: #fff0dc;
+    background: linear-gradient(135deg, #fff5e6, #ffebd0);
     border-left: 5px solid #e4a13c;
 }
 
 .stat-four {
-    background: #e3efff;
-    border-left: 5px solid #6986d1;
+    background: linear-gradient(135deg, #ecf4ff, #deebff);
+    border-left: 5px solid #597bc9;
 }
 
 /* PANELS */
 .panel {
-    background: white;
-    border: 1px solid #d8e0eb;
-    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid #dce2ee;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 7px 20px rgba(42, 56, 80, 0.06);
+    box-shadow: 0 8px 24px rgba(32, 44, 68, 0.07);
 }
 
 .panel-heading {
-    min-height: 96px;
+    min-height: 92px;
     padding: 20px 26px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    background: #f1f1fa;
-    border-bottom: 1px solid #dce2ed;
+    background: linear-gradient(90deg, #f5f4fc, #f9f7f2);
+    border-bottom: 1px solid #e0e3ef;
 }
 
 .panel-heading h2 {
-    color: #253c4b;
-    font-size: 24px;
+    color: #243849;
+    font-size: 23px;
     font-weight: 800;
-    margin: 0 0 5px;
+    margin: 0 0 4px;
 }
 
 .panel-heading p {
-    color: #748492;
-    font-size: 15px;
+    color: #6f7f8e;
+    font-size: 14px;
     margin: 0;
 }
 
@@ -244,43 +327,45 @@ body {
     color: #514694;
     background: #ece9fb;
     border: 1px solid #d9d3f2;
-    border-radius: 9px;
-    padding: 10px 14px;
-    font-size: 13px;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
     font-weight: 800;
+    letter-spacing: 0.6px;
 }
 
 /* SEARCH AND FILTERS */
 .toolbar {
     margin: 0;
     padding: 20px 25px;
-    background: #e9edf8;
-    border-bottom: 1px solid #d9e0eb;
+    background: #eef1f9;
+    border-bottom: 1px solid #dce2ee;
 }
 
 .form-label {
-    color: #405767;
-    font-size: 15px;
+    color: #3d5263;
+    font-size: 14px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
 
 .form-control,
 .form-select {
-    min-height: 48px;
-    border: 1px solid #d2dbe6;
+    min-height: 46px;
+    border: 1px solid #cfd8e4;
     border-radius: 9px;
-    padding: 10px 13px;
-    color: #344b5b;
+    padding: 9px 13px;
+    color: #304556;
     background-color: white;
     font-size: 15px;
     box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-control:focus,
 .form-select:focus {
-    border-color: #8b7bd0;
-    box-shadow: 0 0 0 3px rgba(104, 85, 181, 0.13);
+    border-color: #7d6bc7;
+    box-shadow: 0 0 0 3px rgba(104, 85, 181, 0.14);
 }
 
 /* TABLE */
@@ -295,26 +380,28 @@ body {
 }
 
 .table thead th {
-    padding: 17px 15px;
-    background: #dfe5f7;
-    color: #394c7c;
+    padding: 16px 16px;
+    background: #e4e9f7;
+    color: #384a78;
     border-bottom: 1px solid #d1dbea;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
+    letter-spacing: 0.5px;
     white-space: nowrap;
 }
 
 .table tbody tr {
     background: #fff;
+    transition: background-color 0.15s ease;
 }
 
 .table tbody tr:hover {
-    background: #f8f7fd;
+    background: #faf9fe;
 }
 
 .table tbody td {
-    padding: 18px 15px;
-    border-bottom: 1px solid #e8edf3;
+    padding: 17px 16px;
+    border-bottom: 1px solid #eaeef5;
     font-size: 14px;
     color: #334a59;
 }
@@ -326,10 +413,10 @@ body {
 /* BOOKING ID */
 .id-pill {
     display: inline-block;
-    min-width: 30px;
+    min-width: 32px;
     text-align: center;
-    padding: 5px 9px;
-    border-radius: 7px;
+    padding: 5px 10px;
+    border-radius: 8px;
     background: #eee9fb;
     color: #59469e;
     font-weight: 800;
@@ -337,60 +424,57 @@ body {
 
 /* CUSTOMER NAME */
 .customer {
-    color: #263c4b !important;
+    color: #243949 !important;
     font-weight: 800 !important;
     font-size: 14px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
 }
 
 /* HALL NAME */
 .hall {
-    color: #718391 !important;
+    color: #6b7c8b !important;
     font-weight: 700 !important;
     font-size: 13px;
 }
 
 /* RENT AMOUNT */
 .rent-amount {
-    color: #263c4b !important;
+    color: #243949 !important;
     font-weight: 800 !important;
     white-space: nowrap;
 }
 
-/* ALL STATUS LABELS */
+/* STATUS LABELS */
 .table .status {
     display: inline-block !important;
-    padding: 8px 14px !important;
-    border-radius: 30px !important;
-    font-size: 12px !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    font-size: 11px !important;
     font-weight: 800 !important;
+    letter-spacing: 0.4px;
     line-height: 1.3;
     white-space: nowrap;
     border: 1px solid transparent !important;
 }
 
-/* CONFIRMED - GREEN */
 .table .status.status-CONFIRMED {
     background-color: #e5f6ec !important;
     color: #16764d !important;
-    border-color: #c3e9d3 !important;
+    border-color: #bfe6cf !important;
 }
 
-/* PENDING - ORANGE */
 .table .status.status-PENDING {
     background-color: #fff3dc !important;
     color: #a56a0a !important;
     border-color: #f0dfb5 !important;
 }
 
-/* CANCELLED - RED */
 .table .status.status-CANCELLED {
     background-color: #fdeaea !important;
     color: #b52e2e !important;
     border-color: #f0cccc !important;
 }
 
-/* UNKNOWN STATUS */
 .table .status.status-UNKNOWN {
     background-color: #edf0f4 !important;
     color: #536273 !important;
@@ -400,17 +484,16 @@ body {
 /* ACTION BUTTONS */
 .table .action-btn {
     display: inline-block;
-    padding: 8px 14px !important;
-    margin: 3px;
+    padding: 7px 14px !important;
+    margin: 2px;
     border-radius: 8px !important;
     font-size: 13px !important;
     font-weight: 800 !important;
     line-height: 1.4;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-/* EDIT BUTTON - PURPLE */
 .table .action-btn.action-btn-edit {
     background-color: #eee9fc !important;
     color: #59469e !important;
@@ -420,9 +503,9 @@ body {
 .table .action-btn.action-btn-edit:hover {
     background-color: #dcd2f8 !important;
     color: #493786 !important;
+    transform: translateY(-1px);
 }
 
-/* DELETE BUTTON - LIGHT RED */
 .table .action-btn.action-btn-delete {
     background-color: #fde8e8 !important;
     color: #bd3030 !important;
@@ -432,20 +515,22 @@ body {
 .table .action-btn.action-btn-delete:hover {
     background-color: #f8d2d2 !important;
     color: #a51f1f !important;
+    transform: translateY(-1px);
 }
 
 /* TABLE FOOTER */
 .table-footer {
-    min-height: 52px;
-    padding: 14px 25px;
+    min-height: 50px;
+    padding: 13px 25px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    background: #e9edf8;
-    border-top: 1px solid #d9e0eb;
-    color: #728491;
-    font-size: 14px;
+    background: #eef1f9;
+    border-top: 1px solid #dce2ee;
+    color: #6b7b89;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 /* REPORTS */
@@ -461,46 +546,57 @@ body {
     min-width: 0;
     min-height: 270px;
     padding: 22px;
-    border-radius: 13px;
-    border: 1px solid #d9ddea;
+    border-radius: 14px;
+    border: 1px solid #dbe0ed;
     display: flex;
     flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(32, 44, 68, 0.08);
 }
 
 .report-card:nth-child(1) {
-    background: #f0ebff;
+    background: #f3effd;
+    border-top: 4px solid #6855b5;
 }
 
 .report-card:nth-child(2) {
-    background: #e6f3ee;
+    background: #eaf5f0;
+    border-top: 4px solid #269c79;
 }
 
 .report-card:nth-child(3) {
-    background: #e8f0ff;
+    background: #ecf2ff;
+    border-top: 4px solid #597bc9;
 }
 
 .report-card h3 {
     color: #263d4d;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 800;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
 }
 
 .report-card p {
-    color: #718391;
+    color: #6c7d8b;
     font-size: 14px;
-    margin: 0 0 24px;
+    margin: 0 0 22px;
 }
 
 .report-card .form-control,
 .report-card .form-select {
     background: white;
-    min-height: 49px;
+    min-height: 46px;
 }
 
 .report-button {
-    min-height: 47px;
-    margin-top: 22px !important;
+    min-height: 46px;
+    margin-top: auto !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
     border-radius: 9px;
     font-size: 14px;
     font-weight: 700;
@@ -523,8 +619,12 @@ footer {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 22px 5px 5px;
-    color: #718391;
+    padding: 18px 22px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #dce2ee;
+    color: #6c7c8a;
     font-size: 14px;
 }
 
@@ -533,42 +633,181 @@ footer strong {
     font-weight: 800;
 }
 
-/* MODAL */
+/* =========================================================
+   ADD & EDIT MODAL DESIGN (LUXURY PLUM & GOLD THEME)
+   ========================================================= */
+.modal-backdrop.show {
+    opacity: 0.62;
+    background-color: #161024;
+}
+
 .modal-content {
     border: none;
-    border-radius: 15px;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 15px 45px rgba(30, 35, 55, 0.2);
+    box-shadow: 0 24px 60px rgba(22, 16, 38, 0.34);
 }
 
-.modal-header {
-    padding: 20px 25px;
-    background: #f0ebfa;
-    border-bottom: 1px solid #e0d9ed;
+.booking-modal {
+    border: 1px solid rgba(207, 160, 78, 0.45);
 }
 
-.modal-title {
-    color: #293e4e;
-    font-size: 23px;
+.booking-modal .modal-header {
+    padding: 24px 28px;
+    background: linear-gradient(125deg, #211732 0%, #372753 60%, #4b356e 100%);
+    border-bottom: 2px solid rgba(207, 160, 78, 0.72);
+}
+
+.booking-modal .eyebrow {
+    color: #f3ca78;
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    margin-bottom: 5px;
+    text-shadow: none;
+}
+
+.booking-modal .modal-title {
+    color: #ffffff;
+    font-size: 24px;
     font-weight: 800;
 }
 
-.modal-body {
-    padding: 25px;
-    background: white;
+.booking-modal .modal-subtitle {
+    color: rgba(255, 255, 255, 0.80);
+    font-size: 13px;
+    margin: 5px 0 0;
 }
 
-.modal-footer {
-    padding: 16px 25px;
-    background: #f7f5fb;
-    border-top: 1px solid #e5e0ed;
+.booking-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.85;
+}
+
+.booking-modal .btn-close:hover {
+    opacity: 1;
+}
+
+.booking-modal .modal-body {
+    padding: 28px;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfbfd 100%);
+}
+
+.booking-modal .form-label {
+    color: #36485a;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.booking-modal .form-control,
+.booking-modal .form-select {
+    border: 1.5px solid #d9deeb;
+    border-radius: 10px;
+    background-color: #fbfbfe;
+    min-height: 48px;
+}
+
+.booking-modal .form-control:focus,
+.booking-modal .form-select:focus {
+    background-color: #ffffff;
+    border-color: #7d6bc7;
+    box-shadow: 0 0 0 3px rgba(104, 85, 181, 0.16);
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    color: #768494;
+    font-size: 11px;
+}
+
+.booking-modal .modal-footer {
+    padding: 18px 28px;
+    background: linear-gradient(90deg, #f4f2fa, #faf7ef);
+    border-top: 1px solid #e3e4ef;
+    gap: 10px;
 }
 
 .modal-footer .btn {
-    min-width: 110px;
-    border-radius: 8px;
+    min-width: 124px;
+    border-radius: 10px;
     font-weight: 700;
-    padding: 9px 15px;
+    padding: 10px 18px;
+}
+
+/* =========================================================
+   DELETE CONFIRMATION MODAL DESIGN
+   ========================================================= */
+.delete-dialog {
+    max-width: 430px;
+}
+
+.delete-modal {
+    padding-top: 28px;
+    background: linear-gradient(180deg, #fff9f9 0%, #ffffff 42%);
+    border: 1px solid #f1d4d8;
+    border-top: 5px solid #c93434;
+    text-align: center;
+}
+
+.delete-icon {
+    width: 68px;
+    height: 68px;
+    margin: 4px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fde8e8, #fad2d2);
+    border: 2px solid #f3bebe;
+    color: #bd2b2b;
+    font-size: 34px;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(189, 43, 43, 0.15);
+}
+
+.delete-modal .modal-body {
+    padding: 20px 28px 12px;
+}
+
+.delete-modal h2 {
+    color: #2f2534;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.delete-modal p {
+    color: #5b5563;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.delete-modal small {
+    color: #9a858f;
+    font-size: 12px;
+}
+
+.delete-modal .modal-footer {
+    padding: 18px 24px 26px;
+    border-top: 1px solid #f5e6e8;
+    background: #fdf9fa;
+    gap: 12px;
+}
+
+.delete-modal .btn-danger {
+    background: linear-gradient(135deg, #d13838, #ad2323);
+    border-color: #ad2323;
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 10px 20px;
+    box-shadow: 0 5px 14px rgba(189, 43, 43, 0.25);
+}
+
+.delete-modal .btn-danger:hover {
+    background: linear-gradient(135deg, #bd2b2b, #941919);
+    border-color: #941919;
 }
 
 /* TOP NOTIFICATION */
@@ -590,11 +829,11 @@ footer strong {
     border: none;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 25px rgba(25, 35, 45, 0.2);
+    box-shadow: 0 10px 28px rgba(20, 26, 38, 0.24);
 }
 
 .toast-body {
-    padding: 17px 20px;
+    padding: 16px 22px;
     color: white;
     font-size: 15px;
     font-weight: 700;
@@ -603,7 +842,7 @@ footer strong {
 /* RESPONSIVE */
 @media (max-width: 1100px) {
     .main-container {
-        width: calc(100% - 32px);
+        width: calc(100% - 24px);
     }
 
     .hero h1 {
@@ -625,9 +864,17 @@ footer strong {
 }
 
 @media (max-width: 767px) {
+    .navbar .container,
     .main-container {
-        width: calc(100% - 24px);
-        padding-top: 20px;
+        width: calc(100% - 20px);
+    }
+
+    .main-container {
+        padding-top: 18px;
+    }
+
+    .hero {
+        padding: 24px 18px;
     }
 
     .hero h1 {
@@ -648,7 +895,7 @@ footer strong {
     }
 
     .stat-card span {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .stat-card strong {
@@ -678,7 +925,11 @@ footer strong {
     }
 
     .report-card {
-        min-height: 245px;
+        min-height: 235px;
+    }
+
+    .report-button {
+        margin-top: 18px !important;
     }
 
     .table {
@@ -693,6 +944,13 @@ footer strong {
     footer {
         font-size: 12px;
     }
+
+    .booking-modal .modal-header,
+    .booking-modal .modal-body,
+    .booking-modal .modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
 }
 
 @media (max-width: 420px) {
@@ -706,6 +964,7 @@ footer strong {
 
     .nav-tag {
         font-size: 8px;
+        padding: 4px 9px;
     }
 
     .hero h1 {
@@ -724,5 +983,8 @@ footer strong {
     .toast {
         min-width: 280px;
     }
+
+    .delete-dialog {
+        margin: 12px;
+    }
 }
- 
