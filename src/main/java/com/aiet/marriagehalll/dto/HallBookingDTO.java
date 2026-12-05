@@ -10,6 +10,7 @@ public class HallBookingDTO {
 
     @NotBlank(message = "Customer name is required.")
     @Size(max = 100, message = "Customer name must not exceed 100 characters.")
+    @Pattern(regexp = "^[A-Za-z]+$", message = "Customer name must contain only letters (A-Z, a-z).")
     private String customerName;
 
     @NotBlank(message = "Hall name is required.")

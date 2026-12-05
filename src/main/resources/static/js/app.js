@@ -1,4 +1,3 @@
-
 const API = '/api/v1/hall-bookings';
 
 let records = [];
@@ -98,26 +97,12 @@ function dateFmt(value) {
     });
 }
 
-// CUSTOMER NAME FORMATTING
-function formatName(input) {
-    let value = input.value
-        .replace(/[^a-zA-Z ]/g, '')
-        .replace(/\s+/g, ' ')
-        .trimStart()
-        .toLowerCase();
-
-    if (value.length > 0) {
-        value = value.charAt(0).toUpperCase() + value.slice(1);
-    }
-
-    input.value = value;
-}
-
+// CUSTOMER NAME: ALLOW ONLY SMALL AND CAPS LETTERS IMMEDIATELY
 $('customerName').addEventListener('input', function () {
-    formatName(this);
+    this.value = this.value.replace(/[^a-zA-Z]/g, '');
 });
 
-// KEEP OLD HALL NAMES AVAILABLE WHEN EDITING
+// KEEP OLD HALL NAMES AVAILABLE ONLY WHILE EDITING THAT RECORD
 function setHallValue(hallName) {
     const hallSelect = $('hallName');
     const existingOption = Array.from(hallSelect.options).find(
@@ -126,10 +111,9 @@ function setHallValue(hallName) {
 
     if (!existingOption && hallName) {
         const oldOption = document.createElement('option');
-
         oldOption.value = hallName;
         oldOption.textContent = `${hallName} (Existing Booking)`;
-
+        oldOption.dataset.temp = 'true';
         hallSelect.appendChild(oldOption);
     }
 
@@ -198,7 +182,7 @@ function render() {
         return;
     }
 
-    $('bookingRows').innerHTML = filtered.map((booking, index) => {
+    $('bookingRows').innerHTML = filtered.map(booking => {
         const bookingStatus = String(
             booking.bookingStatus || ''
         ).toUpperCase();
@@ -290,6 +274,8 @@ async function load() {
 function clearForm() {
     $('bookingForm').reset();
 
+    $('hallName').querySelectorAll('option[data-temp="true"]').forEach(opt => opt.remove());
+
     $('bookingID').value = '';
     $('hallName').value = '';
     $('bookingStatus').value = 'PENDING';
@@ -323,10 +309,10 @@ $('bookingForm').addEventListener('submit', async event => {
         bookingStatus: $('bookingStatus').value
     };
 
-    const namePattern = /^[A-Z][a-z]*(?: [a-z]+)*$/;
+    const namePattern = /^[A-Za-z]+$/;
 
     if (!namePattern.test(payload.customerName)) {
-        toast('Please enter a valid customer name.', 'error');
+        toast('Customer name must contain only letters (A-Z, a-z).', 'error');
         return;
     }
 

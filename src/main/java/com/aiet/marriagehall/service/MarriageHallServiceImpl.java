@@ -102,6 +102,9 @@ public class MarriageHallServiceImpl implements MarriageHallService {
         if (booking.getCustomerName() == null || booking.getCustomerName().isBlank()) {
             throw new IllegalArgumentException("Customer name is required.");
         }
+        if (!booking.getCustomerName().trim().matches("^[A-Za-z]+$")) {
+            throw new IllegalArgumentException("Customer name must contain only letters (A-Z, a-z).");
+        }
         if (booking.getHallName() == null || booking.getHallName().isBlank()) {
             throw new IllegalArgumentException("Hall name is required.");
         }

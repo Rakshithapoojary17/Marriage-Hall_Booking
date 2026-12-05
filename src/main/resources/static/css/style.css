@@ -18,7 +18,7 @@ body {
     position: relative;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--ink);
-    font-size: 15px;
+    font-size: 14px;
     min-height: 100vh;
     background: linear-gradient(160deg, #faf7f1 0%, #f4f2fa 50%, #faf6ee 100%);
 }
@@ -48,13 +48,13 @@ body::before {
     z-index: 1020;
     background: linear-gradient(90deg, #211732 0%, #34254c 55%, #211732 100%);
     border-bottom: 2px solid rgba(207, 160, 78, 0.72);
-    min-height: 62px;
-    padding: 10px 0;
-    box-shadow: 0 4px 18px rgba(24, 17, 38, 0.22);
+    min-height: 56px;
+    padding: 8px 0;
+    box-shadow: 0 4px 16px rgba(24, 17, 38, 0.22);
 }
 
 .navbar .container {
-    max-width: 1480px;
+    max-width: 1200px;
     width: calc(100% - 32px);
 }
 
@@ -63,19 +63,20 @@ body::before {
     align-items: center;
     gap: 10px;
     color: white !important;
-    font-size: 19px;
+    font-size: 18px;
 }
 
 .brand-icon {
-    width: 35px;
-    height: 35px;
+    width: 32px;
+    height: 32px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    border-radius: 10px;
+    border-radius: 9px;
     background: linear-gradient(135deg, #9b72cf, #cfa04e);
     color: white;
     font-weight: 800;
+    font-size: 16px;
     box-shadow: 0 3px 10px rgba(207, 160, 78, 0.30);
 }
 
@@ -84,7 +85,7 @@ body::before {
     letter-spacing: 1.2px;
     color: #ded3e8;
     border-left: 1px solid #77677e;
-    padding-left: 12px;
+    padding-left: 10px;
 }
 
 .nav-tag {
@@ -92,28 +93,28 @@ body::before {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(207, 160, 78, 0.45);
     border-radius: 999px;
-    padding: 6px 13px;
+    padding: 5px 12px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.1px;
 }
 
-/* FULL-WIDTH DASHBOARD CONTAINER */
+/* BALANCED DASHBOARD CONTAINER */
 .main-container {
     position: relative;
     z-index: 1;
-    max-width: 1480px;
+    max-width: 1200px;
     width: calc(100% - 32px);
-    padding-top: 24px;
-    padding-bottom: 30px;
+    padding-top: 18px;
+    padding-bottom: 24px;
 }
 
-/* REAL WEDDING STAGE HERO BANNER (EVENLY VISIBLE ACROSS ENTIRE BANNER) */
+/* REAL WEDDING STAGE HERO BANNER */
 .hero {
-    margin-bottom: 24px;
-    padding: 36px 38px;
-    min-height: 176px;
-    border-radius: 18px;
+    margin-bottom: 18px;
+    padding: 24px 28px;
+    min-height: 132px;
+    border-radius: 15px;
     background-color: #2c1f42;
     background-image:
         linear-gradient(
@@ -128,24 +129,24 @@ body::before {
     background-position: center 45%;
     background-repeat: no-repeat;
     border: 1px solid rgba(207, 160, 78, 0.55);
-    box-shadow: 0 12px 28px rgba(25, 18, 40, 0.16);
+    box-shadow: 0 10px 24px rgba(25, 18, 40, 0.15);
 }
 
 .eyebrow {
     color: #f5ce7d;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 1.7px;
-    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 .hero h1 {
     color: #ffffff;
-    font-size: 38px;
+    font-size: 29px;
     font-weight: 800;
-    margin: 0 0 8px;
-    letter-spacing: -0.6px;
+    margin: 0 0 6px;
+    letter-spacing: -0.4px;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
@@ -155,7 +156,7 @@ body::before {
 
 .hero p {
     color: rgba(255, 255, 255, 0.92);
-    font-size: 16px;
+    font-size: 14px;
     margin: 0;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
@@ -163,9 +164,10 @@ body::before {
 .hero .btn-primary {
     background: linear-gradient(135deg, #7d68d8, #5b48ae);
     border: 1px solid rgba(255, 255, 255, 0.30);
-    padding: 12px 24px;
-    border-radius: 10px;
-    box-shadow: 0 6px 20px rgba(14, 10, 26, 0.38);
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 14px;
+    box-shadow: 0 5px 16px rgba(14, 10, 26, 0.35);
 }
 
 .hero .btn-primary:hover {
@@ -179,9 +181,10 @@ body::before {
     border-color: #5d4ab0;
     color: white;
     font-weight: 700;
-    border-radius: 10px;
-    padding: 11px 20px;
-    box-shadow: 0 5px 14px rgba(104, 85, 181, 0.24);
+    font-size: 14px;
+    border-radius: 9px;
+    padding: 9px 17px;
+    box-shadow: 0 4px 12px rgba(104, 85, 181, 0.22);
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
 
@@ -191,15 +194,16 @@ body::before {
     border-color: #4d3b9b;
     color: white;
     transform: translateY(-1px);
-    box-shadow: 0 7px 18px rgba(104, 85, 181, 0.30);
+    box-shadow: 0 6px 16px rgba(104, 85, 181, 0.28);
 }
 
 .btn-outline-secondary {
     border-color: #8273bd;
     color: #6253a5;
-    border-radius: 9px;
+    border-radius: 8px;
     font-weight: 600;
-    padding: 9px 15px;
+    font-size: 13px;
+    padding: 7px 13px;
     background: white;
 }
 
@@ -214,7 +218,9 @@ body::before {
     border-color: #6c7589;
     color: white;
     font-weight: 700;
-    border-radius: 9px;
+    font-size: 13.5px;
+    border-radius: 8px;
+    min-height: 40px;
 }
 
 .btn-light:hover {
@@ -228,11 +234,11 @@ body::before {
 }
 
 .stat-card {
-    min-height: 138px;
-    padding: 20px 20px;
-    border-radius: 15px;
+    min-height: 108px;
+    padding: 15px 16px;
+    border-radius: 13px;
     border: 1px solid rgba(110, 96, 140, 0.12);
-    box-shadow: 0 6px 18px rgba(32, 44, 68, 0.07);
+    box-shadow: 0 5px 15px rgba(32, 44, 68, 0.06);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -242,50 +248,50 @@ body::before {
 
 .stat-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(32, 44, 68, 0.11);
+    box-shadow: 0 8px 20px rgba(32, 44, 68, 0.10);
 }
 
 .stat-card span {
     color: #566978;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
 }
 
 .stat-card strong {
     color: #223547;
-    font-size: 31px;
+    font-size: 24px;
     font-weight: 800;
     line-height: 1.2;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     overflow-wrap: anywhere;
 }
 
 .stat-card small {
     color: #6f7f8e;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .stat-one {
     background: linear-gradient(135deg, #f3effd, #eae2fb);
-    border-left: 5px solid #6955b5;
+    border-left: 4px solid #6955b5;
 }
 
 .stat-two {
     background: linear-gradient(135deg, #eaf8f1, #ddf1e7);
-    border-left: 5px solid #269c79;
+    border-left: 4px solid #269c79;
 }
 
 .stat-three {
     background: linear-gradient(135deg, #fff5e6, #ffebd0);
-    border-left: 5px solid #e4a13c;
+    border-left: 4px solid #e4a13c;
 }
 
 .stat-four {
     background: linear-gradient(135deg, #ecf4ff, #deebff);
-    border-left: 5px solid #597bc9;
+    border-left: 4px solid #597bc9;
 }
 
 /* PANELS */
@@ -294,32 +300,32 @@ body::before {
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     border: 1px solid #dce2ee;
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(32, 44, 68, 0.07);
+    box-shadow: 0 6px 20px rgba(32, 44, 68, 0.06);
 }
 
 .panel-heading {
-    min-height: 92px;
-    padding: 20px 26px;
+    min-height: 70px;
+    padding: 15px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     background: linear-gradient(90deg, #f5f4fc, #f9f7f2);
     border-bottom: 1px solid #e0e3ef;
 }
 
 .panel-heading h2 {
     color: #243849;
-    font-size: 23px;
+    font-size: 19px;
     font-weight: 800;
-    margin: 0 0 4px;
+    margin: 0 0 3px;
 }
 
 .panel-heading p {
     color: #6f7f8e;
-    font-size: 14px;
+    font-size: 13px;
     margin: 0;
 }
 
@@ -328,8 +334,8 @@ body::before {
     background: #ece9fb;
     border: 1px solid #d9d3f2;
     border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 12px;
+    padding: 6px 12px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.6px;
 }
@@ -337,27 +343,27 @@ body::before {
 /* SEARCH AND FILTERS */
 .toolbar {
     margin: 0;
-    padding: 20px 25px;
+    padding: 15px 20px;
     background: #eef1f9;
     border-bottom: 1px solid #dce2ee;
 }
 
 .form-label {
     color: #3d5263;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    margin-bottom: 7px;
+    margin-bottom: 5px;
 }
 
 .form-control,
 .form-select {
-    min-height: 46px;
+    min-height: 40px;
     border: 1px solid #cfd8e4;
-    border-radius: 9px;
-    padding: 9px 13px;
+    border-radius: 8px;
+    padding: 7px 11px;
     color: #304556;
     background-color: white;
-    font-size: 15px;
+    font-size: 14px;
     box-shadow: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -380,11 +386,11 @@ body::before {
 }
 
 .table thead th {
-    padding: 16px 16px;
+    padding: 12px 14px;
     background: #e4e9f7;
     color: #384a78;
     border-bottom: 1px solid #d1dbea;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     letter-spacing: 0.5px;
     white-space: nowrap;
@@ -400,9 +406,9 @@ body::before {
 }
 
 .table tbody td {
-    padding: 17px 16px;
+    padding: 12px 14px;
     border-bottom: 1px solid #eaeef5;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #334a59;
 }
 
@@ -413,28 +419,29 @@ body::before {
 /* BOOKING ID */
 .id-pill {
     display: inline-block;
-    min-width: 32px;
+    min-width: 28px;
     text-align: center;
-    padding: 5px 10px;
-    border-radius: 8px;
+    padding: 4px 9px;
+    border-radius: 7px;
     background: #eee9fb;
     color: #59469e;
     font-weight: 800;
+    font-size: 13px;
 }
 
 /* CUSTOMER NAME */
 .customer {
     color: #243949 !important;
     font-weight: 800 !important;
-    font-size: 14px;
-    margin-bottom: 4px;
+    font-size: 13.5px;
+    margin-bottom: 2px;
 }
 
 /* HALL NAME */
 .hall {
     color: #6b7c8b !important;
     font-weight: 700 !important;
-    font-size: 13px;
+    font-size: 12.5px;
 }
 
 /* RENT AMOUNT */
@@ -447,7 +454,7 @@ body::before {
 /* STATUS LABELS */
 .table .status {
     display: inline-block !important;
-    padding: 7px 14px !important;
+    padding: 5px 11px !important;
     border-radius: 999px !important;
     font-size: 11px !important;
     font-weight: 800 !important;
@@ -484,10 +491,10 @@ body::before {
 /* ACTION BUTTONS */
 .table .action-btn {
     display: inline-block;
-    padding: 7px 14px !important;
+    padding: 5px 11px !important;
     margin: 2px;
-    border-radius: 8px !important;
-    font-size: 13px !important;
+    border-radius: 7px !important;
+    font-size: 12.5px !important;
     font-weight: 800 !important;
     line-height: 1.4;
     cursor: pointer;
@@ -520,8 +527,8 @@ body::before {
 
 /* TABLE FOOTER */
 .table-footer {
-    min-height: 50px;
-    padding: 13px 25px;
+    min-height: 44px;
+    padding: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -529,7 +536,7 @@ body::before {
     background: #eef1f9;
     border-top: 1px solid #dce2ee;
     color: #6b7b89;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
 }
 
@@ -537,16 +544,16 @@ body::before {
 .report-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    padding: 25px;
+    gap: 14px;
+    padding: 18px 20px;
     background: white;
 }
 
 .report-card {
     min-width: 0;
-    min-height: 270px;
-    padding: 22px;
-    border-radius: 14px;
+    min-height: 215px;
+    padding: 17px;
+    border-radius: 12px;
     border: 1px solid #dbe0ed;
     display: flex;
     flex-direction: column;
@@ -555,7 +562,7 @@ body::before {
 
 .report-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(32, 44, 68, 0.08);
+    box-shadow: 0 7px 18px rgba(32, 44, 68, 0.08);
 }
 
 .report-card:nth-child(1) {
@@ -575,40 +582,41 @@ body::before {
 
 .report-card h3 {
     color: #263d4d;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 800;
-    margin: 0 0 6px;
+    margin: 0 0 4px;
 }
 
 .report-card p {
     color: #6c7d8b;
-    font-size: 14px;
-    margin: 0 0 22px;
+    font-size: 13px;
+    margin: 0 0 14px;
 }
 
 .report-card .form-control,
 .report-card .form-select {
     background: white;
-    min-height: 46px;
+    min-height: 40px;
 }
 
 .report-button {
-    min-height: 46px;
+    min-height: 40px;
     margin-top: auto !important;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    border-radius: 9px;
-    font-size: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-radius: 8px;
+    font-size: 13.5px;
     font-weight: 700;
 }
 
 .report-message {
-    margin: 0 25px 22px;
-    padding: 13px 16px;
+    margin: 0 20px 18px;
+    padding: 11px 14px;
     background: #eeeafd;
     border: 1px solid #d8d1f1;
-    border-radius: 9px;
+    border-radius: 8px;
     color: #51458f;
+    font-size: 13.5px;
     font-weight: 600;
 }
 
@@ -619,13 +627,13 @@ footer {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 18px 22px;
-    margin-top: 20px;
-    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 18px;
+    border-radius: 11px;
     background: rgba(255, 255, 255, 0.92);
     border: 1px solid #dce2ee;
     color: #6c7c8a;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 footer strong {
@@ -634,18 +642,22 @@ footer strong {
 }
 
 /* =========================================================
-   ADD & EDIT MODAL DESIGN (LUXURY PLUM & GOLD THEME)
+   ADD & EDIT MODAL DESIGN (BALANCED LUXURY PLUM & GOLD)
    ========================================================= */
 .modal-backdrop.show {
     opacity: 0.62;
     background-color: #161024;
 }
 
+.modal-dialog.modal-lg {
+    max-width: 680px;
+}
+
 .modal-content {
     border: none;
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(22, 16, 38, 0.34);
+    box-shadow: 0 20px 50px rgba(22, 16, 38, 0.32);
 }
 
 .booking-modal {
@@ -653,29 +665,29 @@ footer strong {
 }
 
 .booking-modal .modal-header {
-    padding: 24px 28px;
+    padding: 18px 22px;
     background: linear-gradient(125deg, #211732 0%, #372753 60%, #4b356e 100%);
     border-bottom: 2px solid rgba(207, 160, 78, 0.72);
 }
 
 .booking-modal .eyebrow {
     color: #f3ca78;
-    font-size: 11px;
-    letter-spacing: 1.7px;
-    margin-bottom: 5px;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
     text-shadow: none;
 }
 
 .booking-modal .modal-title {
     color: #ffffff;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 800;
 }
 
 .booking-modal .modal-subtitle {
     color: rgba(255, 255, 255, 0.80);
-    font-size: 13px;
-    margin: 5px 0 0;
+    font-size: 12.5px;
+    margin: 4px 0 0;
 }
 
 .booking-modal .btn-close {
@@ -688,23 +700,23 @@ footer strong {
 }
 
 .booking-modal .modal-body {
-    padding: 28px;
+    padding: 20px 22px;
     background: linear-gradient(180deg, #ffffff 0%, #fcfbfd 100%);
 }
 
 .booking-modal .form-label {
     color: #36485a;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    margin-bottom: 7px;
+    margin-bottom: 5px;
 }
 
 .booking-modal .form-control,
 .booking-modal .form-select {
     border: 1.5px solid #d9deeb;
-    border-radius: 10px;
+    border-radius: 9px;
     background-color: #fbfbfe;
-    min-height: 48px;
+    min-height: 40px;
 }
 
 .booking-modal .form-control:focus,
@@ -716,34 +728,34 @@ footer strong {
 
 .field-hint {
     display: block;
-    margin-top: 6px;
+    margin-top: 4px;
     color: #768494;
     font-size: 11px;
 }
 
 .booking-modal .modal-footer {
-    padding: 18px 28px;
+    padding: 14px 22px;
     background: linear-gradient(90deg, #f4f2fa, #faf7ef);
     border-top: 1px solid #e3e4ef;
     gap: 10px;
 }
 
 .modal-footer .btn {
-    min-width: 124px;
-    border-radius: 10px;
+    min-width: 112px;
+    border-radius: 9px;
     font-weight: 700;
-    padding: 10px 18px;
+    padding: 8px 16px;
 }
 
 /* =========================================================
    DELETE CONFIRMATION MODAL DESIGN
    ========================================================= */
 .delete-dialog {
-    max-width: 430px;
+    max-width: 400px;
 }
 
 .delete-modal {
-    padding-top: 28px;
+    padding-top: 22px;
     background: linear-gradient(180deg, #fff9f9 0%, #ffffff 42%);
     border: 1px solid #f1d4d8;
     border-top: 5px solid #c93434;
@@ -751,8 +763,8 @@ footer strong {
 }
 
 .delete-icon {
-    width: 68px;
-    height: 68px;
+    width: 58px;
+    height: 58px;
     margin: 4px auto 0;
     display: flex;
     align-items: center;
@@ -761,27 +773,27 @@ footer strong {
     background: linear-gradient(135deg, #fde8e8, #fad2d2);
     border: 2px solid #f3bebe;
     color: #bd2b2b;
-    font-size: 34px;
+    font-size: 28px;
     font-weight: 800;
-    box-shadow: 0 6px 16px rgba(189, 43, 43, 0.15);
+    box-shadow: 0 5px 14px rgba(189, 43, 43, 0.15);
 }
 
 .delete-modal .modal-body {
-    padding: 20px 28px 12px;
+    padding: 16px 24px 10px;
 }
 
 .delete-modal h2 {
     color: #2f2534;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 800;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .delete-modal p {
     color: #5b5563;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.5;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .delete-modal small {
@@ -790,19 +802,19 @@ footer strong {
 }
 
 .delete-modal .modal-footer {
-    padding: 18px 24px 26px;
+    padding: 14px 20px 20px;
     border-top: 1px solid #f5e6e8;
     background: #fdf9fa;
-    gap: 12px;
+    gap: 10px;
 }
 
 .delete-modal .btn-danger {
     background: linear-gradient(135deg, #d13838, #ad2323);
     border-color: #ad2323;
-    border-radius: 10px;
+    border-radius: 9px;
     font-weight: 700;
-    padding: 10px 20px;
-    box-shadow: 0 5px 14px rgba(189, 43, 43, 0.25);
+    padding: 8px 18px;
+    box-shadow: 0 4px 12px rgba(189, 43, 43, 0.25);
 }
 
 .delete-modal .btn-danger:hover {
@@ -813,7 +825,7 @@ footer strong {
 /* TOP NOTIFICATION */
 .toast-container {
     position: fixed !important;
-    top: 75px !important;
+    top: 68px !important;
     left: 50% !important;
     right: auto !important;
     transform: translateX(-50%);
@@ -824,18 +836,18 @@ footer strong {
 }
 
 .toast {
-    min-width: 320px;
-    max-width: 500px;
+    min-width: 290px;
+    max-width: 460px;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 10px 28px rgba(20, 26, 38, 0.24);
+    box-shadow: 0 10px 26px rgba(20, 26, 38, 0.24);
 }
 
 .toast-body {
-    padding: 16px 22px;
+    padding: 13px 18px;
     color: white;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -846,20 +858,20 @@ footer strong {
     }
 
     .hero h1 {
-        font-size: 33px;
+        font-size: 26px;
     }
 
     .stat-card strong {
-        font-size: 25px;
+        font-size: 22px;
     }
 
     .report-grid {
-        gap: 13px;
-        padding: 18px;
+        gap: 12px;
+        padding: 16px;
     }
 
     .report-card {
-        padding: 17px;
+        padding: 15px;
     }
 }
 
@@ -870,19 +882,19 @@ footer strong {
     }
 
     .main-container {
-        padding-top: 18px;
+        padding-top: 14px;
     }
 
     .hero {
-        padding: 24px 18px;
+        padding: 20px 16px;
     }
 
     .hero h1 {
-        font-size: 29px;
+        font-size: 24px;
     }
 
     .hero p {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .hero .btn {
@@ -890,16 +902,16 @@ footer strong {
     }
 
     .stat-card {
-        min-height: 115px;
-        padding: 15px;
+        min-height: 98px;
+        padding: 13px;
     }
 
     .stat-card span {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .stat-card strong {
-        font-size: 22px;
+        font-size: 20px;
     }
 
     .stat-card small {
@@ -907,37 +919,37 @@ footer strong {
     }
 
     .panel-heading {
-        padding: 17px;
-        min-height: 80px;
+        padding: 14px 16px;
+        min-height: 64px;
     }
 
     .panel-heading h2 {
-        font-size: 20px;
+        font-size: 17px;
     }
 
     .toolbar {
-        padding: 17px;
+        padding: 14px 16px;
     }
 
     .report-grid {
         grid-template-columns: 1fr;
-        padding: 17px;
+        padding: 16px;
     }
 
     .report-card {
-        min-height: 235px;
+        min-height: 200px;
     }
 
     .report-button {
-        margin-top: 18px !important;
+        margin-top: 14px !important;
     }
 
     .table {
-        min-width: 850px;
+        min-width: 780px;
     }
 
     .table-footer {
-        padding: 13px 16px;
+        padding: 10px 16px;
         font-size: 12px;
     }
 
@@ -948,8 +960,8 @@ footer strong {
     .booking-modal .modal-header,
     .booking-modal .modal-body,
     .booking-modal .modal-footer {
-        padding-left: 18px;
-        padding-right: 18px;
+        padding-left: 16px;
+        padding-right: 16px;
     }
 }
 
@@ -968,20 +980,20 @@ footer strong {
     }
 
     .hero h1 {
-        font-size: 25px;
+        font-size: 22px;
     }
 
     .stat-card {
-        min-height: 105px;
-        padding: 12px;
+        min-height: 92px;
+        padding: 11px;
     }
 
     .stat-card strong {
-        font-size: 19px;
+        font-size: 18px;
     }
 
     .toast {
-        min-width: 280px;
+        min-width: 260px;
     }
 
     .delete-dialog {
