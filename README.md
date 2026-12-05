@@ -1,207 +1,245 @@
-# Marriage Hall Booking Management System
+ # HallBook – Marriage Hall Booking Management System
 
-A full-stack web application developed using **HTML5, CSS3, Bootstrap 5, JavaScript, Java Spring Boot, Spring Data JPA and MySQL** to manage marriage hall bookings.
+## 1. Project Overview
 
-The system allows users to create, view, update and delete bookings, check hall availability, prevent duplicate bookings and generate booking reports.
+HallBook is a web-based Marriage Hall Booking Management System developed using Java and Spring Boot. It helps manage marriage hall reservations by providing facilities to add, view, update and delete booking records.
 
-## Features
+The application includes a dashboard, booking status tracking, search and filtering options, and report generation. It focuses on marriage halls in the Udupi and Mangaluru regions.
 
-- **Full CRUD Operations:** Create, view, update and delete marriage hall bookings.
-- **Dashboard:** Displays total bookings, confirmed bookings, pending bookings and total revenue.
-- **Search and Filters:** Search bookings and filter them by booking status.
-- **Booking Reports:** Generate reports based on event date range, minimum hall capacity and booking status.
-- **Duplicate Booking Prevention:** The same marriage hall cannot be booked by two customers on the same event date. Different halls can be booked on the same date. Cancelled bookings do not block new bookings.
-- **Form Validation:** Validates customer name, hall name, future event date, hall capacity greater than 50 and rent amount greater than zero.
-- **Booking Status:** Supports CONFIRMED, PENDING and CANCELLED statuses.
-- **Responsive Interface:** Uses Bootstrap 5 for a responsive user interface.
-- **Database Persistence:** Stores booking records in MySQL using Spring Data JPA.
+## 2. Key Features
 
-## Technologies Used
+- Dashboard displaying booking summary information.
+- Add new marriage hall booking records.
+- Automatic booking ID generation.
+- Select marriage halls using a dropdown list.
+- Customer name validation using JavaScript event listeners.
+- View all booking records in a structured table.
+- Edit and update existing booking details.
+- Delete booking records with confirmation.
+- Booking status management: Confirmed, Pending and Cancelled.
+- Search and filter booking records.
+- Generate reports based on event date range, minimum hall capacity and booking status.
+- Client-side and server-side validation.
+- Responsive user interface using Bootstrap 5.
 
-| Area | Technology |
+## 3. Technologies Used
+
+| Category | Technologies |
 |---|---|
-| Frontend | HTML5, CSS3, Bootstrap 5 |
-| Frontend Logic | Vanilla JavaScript, Fetch API |
+| Frontend | HTML5, CSS3, JavaScript |
+| UI Framework | Bootstrap 5 |
 | Backend | Java, Spring Boot |
-| REST API | Spring Web |
 | Persistence | Spring Data JPA, Hibernate |
 | Database | MySQL |
 | Build Tool | Maven |
+| IDE | Eclipse IDE |
+| Version Control | Git and GitHub |
 
-## System Architecture
+## 4. System Architecture
 
-The application follows a layered Spring Boot architecture:
+The application follows a layered Spring Boot architecture.
 
-1. **Presentation Layer:** MarriageHallController handles REST API requests.
-2. **Business Logic Layer:** MarriageHallService handles booking operations, validation and duplicate booking checks.
-3. **Persistence Layer:** MarriageHallRepository extends JpaRepository and communicates with the database.
-4. **Database Layer:** MySQL stores marriage hall booking records.
+1. **Controller Layer:** Handles HTTP requests and REST API endpoints.
+2. **Service Layer:** Contains business logic and booking operations.
+3. **Repository Layer:** Performs database operations using Spring Data JPA.
+4. **Entity Layer:** Represents marriage hall booking records in the database.
 
-### Database Structure
+The frontend communicates with the backend through REST APIs using JavaScript Fetch API.
 
-**Table:** `MarriageHallBookings`
+## 5. Database and Environment Setup
 
-| Column | Data Type | Constraint |
-|---|---|---|
-| BookingID | INT | Primary Key, Auto Increment |
-| CustomerName | VARCHAR(100) | NOT NULL |
-| HallName | VARCHAR(100) | NOT NULL |
-| EventDate | DATE | NOT NULL |
-| HallCapacity | INT | NOT NULL |
-| RentAmount | DECIMAL(10,2) | NOT NULL |
-| BookingStatus | VARCHAR(20) | NOT NULL |
+### Database Details
 
-## Business Rules and Validation
+- Database Name: `marriage_hall_db`
+- Database: MySQL
+- Username: `root` (default configuration)
+- Password: Configured using the `DB_PASSWORD` environment variable.
 
-- Customer name and hall name are required.
-- Event date must be a future date.
-- Hall capacity must be greater than 50.
-- Rent amount must be greater than zero.
-- Booking status must be CONFIRMED, PENDING or CANCELLED.
-- A hall cannot have two active bookings on the same event date.
-- Cancelled bookings do not block the hall from being booked again.
-- When updating a booking, the system excludes the current booking while checking for conflicts.
-- Client-side and server-side validations are implemented.
+### Step 1: Create the Database
 
-## REST API Endpoints
+Open MySQL and execute:
+
+```sql
+CREATE DATABASE marriage_hall_db;
+```
+
+### Step 2: Configure Environment Variables
+
+The application supports the following environment variables:
+
+| Variable | Description |
+|---|---|
+| `DB_URL` | MySQL database connection URL |
+| `DB_USERNAME` | MySQL username |
+| `DB_PASSWORD` | MySQL password |
+| `PORT` | Application server port |
+
+Example configuration:
+
+```text
+DB_URL=jdbc:mysql://localhost:3306/marriage_hall_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+
+DB_USERNAME=root
+
+DB_PASSWORD=your_mysql_password
+
+PORT=8080
+```
+
+Replace `your_mysql_password` with your actual MySQL password. Never upload your actual password to GitHub.
+
+### Step 3: Application Configuration
+
+Database configuration is maintained in:
+
+`src/main/resources/application.properties`
+
+The application uses Spring Data JPA and Hibernate for database connectivity and entity management.
+
+## 6. How to Run the Project
+
+### Requirements
+
+- Java Development Kit (JDK) compatible with the project.
+- Eclipse IDE with Spring Tools.
+- Maven.
+- MySQL Server.
+- Git.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Rakshithapoojary17/Marriage-Hall_Booking.git
+```
+
+### Step 2: Import into Eclipse
+
+1. Open Eclipse IDE.
+2. Select **File → Import**.
+3. Choose **Maven → Existing Maven Projects**.
+4. Browse to the cloned project folder.
+5. Select the `pom.xml` file.
+6. Click **Finish**.
+
+### Step 3: Configure MySQL
+
+Make sure MySQL Server is running and the database configuration is correct.
+
+Set the required environment variables before starting the application.
+
+### Step 4: Run the Application
+
+1. Locate the main Spring Boot application class.
+2. Right-click the file.
+3. Select **Run As → Spring Boot App**.
+4. Wait for the application to start.
+
+### Step 5: Open the Application
+
+Open your browser and visit:
+
+`http://localhost:8080`
+
+## 7. API Endpoints
 
 **Base URL:** `/api/v1/hall-bookings`
 
-| HTTP Method | Endpoint | Purpose | Status |
-|---|---|---|---|
-| POST | `/api/v1/hall-bookings` | Create a booking | 201 Created |
-| GET | `/api/v1/hall-bookings` | Display all bookings | 200 OK |
-| GET | `/api/v1/hall-bookings/{id}` | Get booking by ID | 200 OK |
-| PUT | `/api/v1/hall-bookings/{id}` | Update booking | 200 OK |
-| DELETE | `/api/v1/hall-bookings/{id}` | Delete booking | 204 No Content |
-| GET | `/api/v1/hall-bookings/reports/dates?start=YYYY-MM-DD&end=YYYY-MM-DD` | Date range report | 200 OK |
-| GET | `/api/v1/hall-bookings/reports/capacity?minCapacity=100` | Minimum capacity report | 200 OK |
-| GET | `/api/v1/hall-bookings/reports/status?status=CONFIRMED` | Booking status report | 200 OK |
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/v1/hall-bookings` | Retrieve all booking records |
+| GET | `/api/v1/hall-bookings/{id}` | Retrieve a booking by ID |
+| POST | `/api/v1/hall-bookings` | Add a new booking |
+| PUT | `/api/v1/hall-bookings/{id}` | Update an existing booking |
+| DELETE | `/api/v1/hall-bookings/{id}` | Delete a booking |
+| GET | `/api/v1/hall-bookings/reports/dates?start=YYYY-MM-DD&end=YYYY-MM-DD` | Filter bookings by event date range |
+| GET | `/api/v1/hall-bookings/reports/capacity?minCapacity=100` | Filter bookings by minimum capacity |
+| GET | `/api/v1/hall-bookings/reports/status?status=CONFIRMED` | Filter bookings by booking status |
 
-The application also returns error responses for invalid requests and bookings that cannot be found.
+### Report Filter Parameters
 
-## Sample JSON Request
+| Report | Query Parameters |
+|---|---|
+| Event Date Range | `start`, `end` |
+| Minimum Capacity | `minCapacity` |
+| Booking Status | `status` |
 
-```json
-{
-  "customerName": "Ananya Rao",
-  "hallName": "Grand Orchid Hall",
-  "eventDate": "2027-02-15",
-  "hallCapacity": 350,
-  "rentAmount": 85000.00,
-  "bookingStatus": "PENDING"
-}
-```
+The frontend uses URL query parameters to send report filters to the backend.
 
-**Allowed booking statuses:**
-- CONFIRMED
-- PENDING
-- CANCELLED
+## 8. Booking Details and Validation Rules
 
-## Project Structure
+The system manages the following booking information:
 
-```text
-marriage-hall-booking/
-│
-├── database/
-│   └── schema.sql
-│
-├── src/main/java/com/aiet/marriagehall/
-│   ├── controller/
-│   │   └── MarriageHallController.java
-│   ├── service/
-│   │   └── MarriageHallService.java
-│   ├── repository/
-│   │   └── MarriageHallRepository.java
-│   ├── entity/
-│   │   └── MarriageHallBooking.java
-│   └── MarriageHallBookingApplication.java
-│
-├── src/main/resources/
-│   ├── application.properties
-│   └── static/
-│       ├── index.html
-│       ├── css/
-│       │   └── style.css
-│       └── js/
-│           └── app.js
-│
-├── pom.xml
-└── README.md
-```
+- Booking ID
+- Customer Name
+- Hall Name
+- Event Date
+- Hall Capacity
+- Rent Amount
+- Booking Status
 
-## Requirements
+### Validation Rules
 
-- Java 17 or newer
-- Maven 3.8 or newer
-- MySQL 8 or compatible database
-- Internet connection for Bootstrap and Google Fonts CDN resources
+- Customer name accepts only uppercase and lowercase English letters.
+- Invalid customer-name characters are blocked using JavaScript event listeners.
+- Hall name is selected from a dropdown list.
+- Event date must be a future date.
+- Hall capacity must be greater than 50.
+- Rent amount must be greater than zero.
+- Booking status can be `CONFIRMED`, `PENDING` or `CANCELLED`.
+- The default booking status is `PENDING`.
+- Backend validation is applied before saving booking records.
 
-## How to Run the Project
+## 9. Application Screenshots
 
-1. Extract the project ZIP file.
-2. Open the `marriage-hall-booking` folder in Eclipse or IntelliJ IDEA as a Maven project.
-3. Start MySQL.
-4. Create the database by executing `database/schema.sql`.
-5. Configure the database username and password in `src/main/resources/application.properties`, or use the environment variables `DB_USERNAME` and `DB_PASSWORD`. The optional `DB_URL` variable can override the JDBC URL.
-6. Run `MarriageHallBookingApplication.java`, or execute:
+### 9.1 Home Dashboard
 
-```bash
-mvn spring-boot:run
-```
+ 
 
-7. Open the application in your browser:
+### 9.2 Add Booking
 
-**http://localhost:8080**
+![Add Booking 1](screenshots/add%20ss1.png)
 
-The frontend is served directly by Spring Boot. No separate frontend server is required.
+![Add Booking 2](screenshots/add%20ss2.png)
 
-## Screenshots
+### 9.3 Edit Booking
 
-Add screenshots of the following project outputs:
+![Edit Booking 1](screenshots/edit%20ss1.png)
 
-1. Application dashboard.
-2. Create booking form.
-3. Booking list with status badges.
-4. Edit and delete operations.
-5. Duplicate booking validation message.
-6. Date range report.
-7. Minimum capacity report.
-8. Booking status report.
-9. MySQL database records.
+![Edit Booking 2](screenshots/edit%20ss2.png)
 
-## Important Notes
+### 9.4 Delete Booking
 
-- Booking information is stored in MySQL.
-- The frontend communicates with the Spring Boot REST API using JavaScript Fetch API.
-- The application uses Spring Data JPA for database operations.
-- Do not upload real database passwords or other secrets to GitHub.
-- Generated build files such as the `target/` directory should not be included in the source repository.
+![Delete Booking 1](screenshots/delete%20ss1.png)
 
-## Conclusion
+![Delete Booking 2](screenshots/delete%20ss2.png)
 
-The Marriage Hall Booking Management System provides a simple and efficient way to manage marriage hall reservations. It uses a layered Spring Boot architecture, MySQL database persistence and a responsive Bootstrap frontend. It also prevents duplicate hall bookings and provides useful reports for managing reservations.
+### 9.5<img width="1911" height="942" alt="ss1" src="https://github.com/user-attachments/assets/1e12a363-1885-4e25-b72b-0f3bedd4d089" />
+ Booking Reports
 
-Dashboard ss:
+![Report 1](screenshots/report%20ss1.png)
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/ss1.png
+![Report 2](screenshots/report%20ss2.png)
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/ss2.png
+![Report 3](screenshots/report%20ss3.png)
 
-Adding:
+## 10. Live Demo
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/add%20s1.png
+The application is currently available for local execution.
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/add%20ss2.png
+**Local URL:** `http://localhost:8080`
 
-Edit:
+A hosted deployment link will be added if the application is deployed online.
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/update%20ss1.png
+## 11. GitHub Repository
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/update%20ss2.png
+[Marriage Hall Booking Management System – GitHub](https://github.com/Rakshithapoojary17/Marriage-Hall_Booking)
 
-Delete:
+## 12. Author Details
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/delete%20ss1.png
+**Name:** RAKSHITHA POOJARY
 
-https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/blob/main/delete%20ss2.png
+**USN:** 4AL24CS158
+
+**Department:** Computer Science and Engineering
+
+**Institution:** Alva's Institute of Engineering and Technology
