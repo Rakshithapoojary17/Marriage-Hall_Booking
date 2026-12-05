@@ -1,4 +1,23 @@
+ 
+# Maven build output
 target/
+
+# Eclipse IDE configuration
+.project
+.classpath
+.settings/
+
+# IntelliJ IDEA configuration
 .idea/
 *.iml
+
+# Environment variables and secrets
 .env
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
