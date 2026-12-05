@@ -15,7 +15,7 @@ The application includes a dashboard, booking status tracking, search and filter
 - Customer name validation using JavaScript event listeners.
 - View all booking records in a structured table.
 - Edit and update existing booking details.
-- Delete booking records with confirmation.
+- Delete booking records.
 - Booking status management: Confirmed, Pending and Cancelled.
 - Search and filter booking records.
 - Generate reports based on event date range, minimum hall capacity and booking status.
@@ -55,17 +55,13 @@ The frontend communicates with the backend through REST APIs using JavaScript Fe
 - Username: `root` (default configuration)
 - Password: Configured using the `DB_PASSWORD` environment variable.
 
-### Step 1: Create the Database
-
-Open MySQL and execute:
+### Create the Database
 
 ```sql
 CREATE DATABASE marriage_hall_db;
 ```
 
-### Step 2: Configure Environment Variables
-
-The application supports the following environment variables:
+### Environment Variables
 
 | Variable | Description |
 |---|---|
@@ -78,33 +74,26 @@ Example configuration:
 
 ```text
 DB_URL=jdbc:mysql://localhost:3306/marriage_hall_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-
 DB_USERNAME=root
-
 DB_PASSWORD=your_mysql_password
-
 PORT=8080
 ```
 
 Replace `your_mysql_password` with your actual MySQL password. Never upload your actual password to GitHub.
 
-### Step 3: Application Configuration
-
-Database configuration is maintained in:
+Application configuration is maintained in:
 
 `src/main/resources/application.properties`
-
-The application uses Spring Data JPA and Hibernate for database connectivity and entity management.
 
 ## 6. How to Run the Project
 
 ### Requirements
 
-- Java Development Kit (JDK) compatible with the project.
-- Eclipse IDE with Spring Tools.
-- Maven.
-- MySQL Server.
-- Git.
+- Java Development Kit (JDK)
+- Eclipse IDE with Spring Tools
+- Maven
+- MySQL Server
+- Git
 
 ### Step 1: Clone the Repository
 
@@ -115,11 +104,11 @@ git clone https://github.com/Rakshithapoojary17/Marriage-Hall_Booking.git
 ### Step 2: Import into Eclipse
 
 1. Open Eclipse IDE.
-2. Select **File → Import**.
-3. Choose **Maven → Existing Maven Projects**.
+2. Select File → Import.
+3. Choose Maven → Existing Maven Projects.
 4. Browse to the cloned project folder.
-5. Select the `pom.xml` file.
-6. Click **Finish**.
+5. Select `pom.xml`.
+6. Click Finish.
 
 ### Step 3: Configure MySQL
 
@@ -131,7 +120,7 @@ Set the required environment variables before starting the application.
 
 1. Locate the main Spring Boot application class.
 2. Right-click the file.
-3. Select **Run As → Spring Boot App**.
+3. Select Run As → Spring Boot App.
 4. Wait for the application to start.
 
 ### Step 5: Open the Application
@@ -193,7 +182,9 @@ The system manages the following booking information:
 
 ### 9.1 Home Dashboard
 
- 
+![Home Dashboard 1](screenshots/ss1.png)
+
+![Home Dashboard 2](screenshots/ss2.png)
 
 ### 9.2 Add Booking
 
@@ -213,8 +204,7 @@ The system manages the following booking information:
 
 ![Delete Booking 2](screenshots/delete%20ss2.png)
 
-### 9.5<img width="1911" height="942" alt="ss1" src="https://github.com/user-attachments/assets/1e12a363-1885-4e25-b72b-0f3bedd4d089" />
- Booking Reports
+### 9.5 Booking Reports
 
 ![Report 1](screenshots/report%20ss1.png)
 
