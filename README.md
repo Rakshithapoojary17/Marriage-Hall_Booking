@@ -74,37 +74,39 @@ http://localhost:8080
 
 ## 7. Application Screenshots
 
-### 9.1 Home Dashboard
+ 
+### 7.1 Home Dashboard
 
-![Home Dashboard 1](screenshots/ss1.webp)
+<img src="screenshots/ss1.webp" alt="Home Dashboard 1" width="800">
 
-![Home Dashboard 2](screenshots/ss2.webp)
+<img src="screenshots/ss2.webp" alt="Home Dashboard 2" width="800">
 
-### 9.2 Add Booking
+### 7.2 Add Booking
 
-![Add Booking 1](screenshots/add-ss1.webp)
+<img src="screenshots/add-ss1.webp" alt="Add Booking 1" width="800">
 
-![Add Booking 2](screenshots/add-ss2.webp)
+<img src="screenshots/add-ss2.webp" alt="Add Booking 2" width="800">
 
-### 9.3 Edit Booking
+### 7.3 Edit Booking
 
-![Edit Booking 1](screenshots/edit-ss1.webp)
+<img src="screenshots/edit-ss1.webp" alt="Edit Booking 1" width="800">
 
-![Edit Booking 2](screenshots/edit-ss2.webp)
+<img src="screenshots/edit-ss2.webp" alt="Edit Booking 2" width="800">
 
-### 9.4 Delete Booking
+### 7.4 Delete Booking
 
-![Delete Booking 1](screenshots/delete-ss1.webp)
+<img src="screenshots/delete-ss1.webp" alt="Delete Booking 1" width="800">
 
-![Delete Booking 2](screenshots/delete-ss2.webp)
+<img src="screenshots/delete-ss2.webp" alt="Delete Booking 2" width="800">
 
-### 9.5 Booking Reports
+### 7.5 Booking Reports
 
-![Booking Report 1](screenshots/report-ss1.webp)
+<img src="screenshots/report-ss1.webp" alt="Booking Report 1" width="800">
 
-![Booking Report 2](screenshots/report-ss2.webp)
+<img src="screenshots/report-ss2.webp" alt="Booking Report 2" width="800">
 
-![Booking Report 3](screenshots/report-ss3.webp)
+<img src="screenshots/report-ss3.webp" alt="Booking Report 3" width="800">
+
 
 ## 8. Application Validation
 
