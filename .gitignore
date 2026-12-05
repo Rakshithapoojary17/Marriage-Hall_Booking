@@ -4,7 +4,9 @@ target/
 
 # Eclipse IDE configuration
 .project
-.classpath
+.classpathCommit changes...
+
+
 .settings/
 
 # IntelliJ IDEA configuration
