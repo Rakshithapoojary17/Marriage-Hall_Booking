@@ -76,35 +76,36 @@ http://localhost:8080
 
 ### 7.1 Home Dashboard
 
-![Home Dashboard 1](./Home%20Dashboard%201.png)
+![Home Dashboard 1](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/ss1.png)
 
-![Home Dashboard 2](./Home%20Dashboard%202.png)
+![Home Dashboard 2](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/ss2.png)
 
 ### 7.2 Add Booking
 
-![Add Booking 1](./Add%20Booking%201.png)
+![Add Booking 1](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/add%20ss1.png)
 
-![Add Booking 2](./Add%20Booking%202.png)
+![Add Booking 2](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/add%20ss2.png)
 
 ### 7.3 Edit Booking
 
-![Edit Booking 1](./Edit%20Booking%201.png)
+![Edit Booking 1](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/edit%20ss1.png)
 
-![Edit Booking 2](./Edit%20Booking%202.png)
+![Edit Booking 2](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/edit%20ss2.png)
 
 ### 7.4 Delete Booking
 
-![Delete Booking 1](./Delete%20Booking%201.png)
+![Delete Booking 1](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/delete%20ss1.png)
 
-![Delete Booking 2](./Delete%20Booking%202.png)
+![Delete Booking 2](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/delete%20ss2.png)
 
 ### 7.5 Booking Reports
 
-![Booking Report 1](./Report%201.png)
+![Booking Report 1](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/report%20ss1.png)
 
-![Booking Report 2](./Report%202.png)
+![Booking Report 2](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/report%20ss2.png)
 
-![Booking Report 3](./Report%203.png)
+![Booking Report 3](https://raw.githubusercontent.com/Rakshithapoojary17/Marriage-Hall_Booking/main/report%20ss3.png)
+
 
  
  
