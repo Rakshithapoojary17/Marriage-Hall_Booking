@@ -182,9 +182,9 @@ The system manages the following booking information:
 
 ### 9.1 Home Dashboard
 
-![Home Dashboard 1](screenshots/ss1.png)
+ 
 
-![Home Dashboard 2](screenshots/ss2.png)
+
 
 ### 9.2 Add Booking
 
