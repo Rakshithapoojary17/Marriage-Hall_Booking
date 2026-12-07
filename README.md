@@ -125,8 +125,7 @@ The application includes validation to ensure that the entered booking details a
 
 **Project Name:** HallBook – Marriage Hall Booking Management System
 
-**Repository:** Add your GitHub repository link here.
-
+**Repository:**  https://github.com/Rakshithapoojary17/Marriage-Hall_Booking/tree/Marriage-Hall-Booking-System
 ## 10. Author
 
 **Name:** Rakshitha Poojary
